@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.itheima.mapper.ReportMapper" >
+
+    <select id="queryEmpGender" resultType="com.itheima.pojo.param.ReportEmpGenderData">
+        select if(gender=1, '男性员工','女性员工') as name,
+               count(*) as value
+        from emp group by gender
+    </select>
+
+    <select id="queryEmpJob" resultType="java.util.Map">
+        select
+            (case job
+                 when 1 then '班主任'
+                 when 2 then '讲师'
+                 when 3 then '学工主管'
+                 when 4 then '教研主管'
+                 when 5 then '咨询师'
+                 else '其他' end
+                ) pos,
+            count(*) total
+        from emp
+        group by pos
+        order by total desc
+    </select>
+
+    <select id="queryStudentDegree" resultType="com.itheima.pojo.param.ReportStudentDegreeData">
+        select
+            (case degree
+                 when 1 then '初中'
+                 when 2 then '高中'
+                 when 3 then '大专'
+                 when 4 then '本科'
+                 when 5 then '硕士'
+                 when 6 then '博士' end
+                ) as name,
+            count(*) as value
+        from student
+        group by degree # group by 字段名
+    </select>
+
+    <select id="queryStudentCount" resultType="java.util.Map">
+        select c.name      as clz,
+               count(s.id) as dat
+        from clazz c
+                 left join student s on c.id = s.clazz_id
+        group by clz
+        order by dat desc
+    </select>
+
+</mapper>

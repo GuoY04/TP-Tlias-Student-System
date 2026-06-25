@@ -1,0 +1,80 @@
+# ──── Java / Maven (后端) ────
+
+target/                          # Maven 构建输出
+*.class                          # 编译字节码
+*.jar                            # JAR 包
+*.war                            # WAR 包
+*.zip                            # 压缩包
+*.tar.gz
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+!.mvn/wrapper/maven-wrapper.jar
+
+# ──── IntelliJ IDEA ────
+
+.idea/                           # IDE 项目配置
+*.iml                            # 模块配置
+*.iws
+*.ipr
+out/                             # 编译输出
+
+# ──── VS Code ────
+
+.vscode/                         # 编辑器配置
+*.code-workspace
+
+# ──── Node / Vite (前端) ────
+
+node_modules/                    # npm 依赖包
+dist/                            # 构建产物
+dist-ssr/
+*.local                          # 本地环境变量覆盖
+
+# ──── 日志 ────
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ──── 测试覆盖率 ────
+
+coverage/
+coverage.*.json
+*.lcov
+
+# ──── 系统文件 ────
+
+.DS_Store                        # macOS 目录元数据
+Thumbs.db                        # Windows 缩略图缓存
+*.swp                            # Vim 交换文件
+*.swo
+*~
+
+# ──── 环境变量与密钥 ────
+
+.env                             # 环境变量（可能含密钥）
+.env.local
+.env.*.local
+*.pem                            # 私钥
+*.key
+
+# ──── IDE 其他 ────
+
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+CLAUDE.md
+**/CLAUDE.md
