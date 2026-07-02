@@ -6,7 +6,6 @@
     <select id="list" resultType="com.itheima.pojo.OperateLog">
         select o.id, o.operate_emp_id, o.operate_time, o.class_name, o.method_name,
                o.method_params, o.return_value, o.cost_time, COALESCE(e.name, '登录') AS operateEmpName
-
         from operate_log o
         left join emp e on o.operate_emp_id = e.id
     </select>

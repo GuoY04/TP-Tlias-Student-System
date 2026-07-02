@@ -85,10 +85,10 @@ const logout = () => {
                 <template #title>
                   <el-icon><Histogram /></el-icon>数据统计管理
                 </template>
-                <el-menu-item index="/empReport">
+                <el-menu-item index="/report/emp">
                   <el-icon><InfoFilled /></el-icon>员工信息统计
                 </el-menu-item>
-                <el-menu-item index="/stuReport">
+                <el-menu-item index="/report/stu">
                   <el-icon><Share /></el-icon>学员信息统计
                 </el-menu-item>
                 <el-menu-item index="/log">

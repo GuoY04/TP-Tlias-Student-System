@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Aspect
-//@Component
+@Component
 public class RecordTimeAspect {
 
 //    切入点表达式的语法规则：
