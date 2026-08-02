@@ -136,7 +136,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <h1>员工信息统计</h1>
+  <h1>员工信息统计</h1><br>
 
   <el-row :gutter="20">
     <el-col :span="12">

@@ -277,7 +277,7 @@ const deleteByIds = () => {
 
 <template>
   <h1>员工管理</h1>
-
+  <br>
   <!-- 查询表单 -->
   <el-form :inline="true" :model="searchEmp">
     <el-form-item label="姓名">
@@ -305,8 +305,10 @@ const deleteByIds = () => {
   </el-form>
 
   <!-- 操作按钮 -->
-  <el-button type="primary" @click="addEmp"> + 新增员工 </el-button>
-  <el-button type="danger" @click="deleteByIds"> - 批量删除 </el-button>
+  <el-button type="primary" @click="addEmp" style="float: right;margin-left: 10px;"> + 新增员工 </el-button>
+  <el-button type="danger" @click="deleteByIds" style="float: right;"> - 批量删除 </el-button>
+
+  <br><br>
   <!-- 表格 -->
   <el-table :data="empList" border style="width: 100%" @selection-change="handleSelectionChange">
     <el-table-column type="selection" width="55" align="center"></el-table-column>

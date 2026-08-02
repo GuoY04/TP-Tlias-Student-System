@@ -8,5 +8,6 @@
                o.method_params, o.return_value, o.cost_time, COALESCE(e.name, '登录') AS operateEmpName
         from operate_log o
         left join emp e on o.operate_emp_id = e.id
+        ORDER BY o.operate_time DESC
     </select>
 </mapper>

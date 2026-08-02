@@ -11,6 +11,8 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Aspect
 @Component
@@ -30,13 +32,15 @@ public class OperationLogAspect {
 
         long costTime = endTime - startTime;
 
+        Matcher matcher = Pattern.compile("code=\\d, msg=.*?,").matcher(result.toString());
+
         OperateLog operateLog = new OperateLog();
-        operateLog.setOperateEmpId(getCurrentUserId());
-        operateLog.setOperateTime(LocalDateTime.now());
+        operateLog.setOperateEmpId(getCurrentUserId()); // 员工ID
+        operateLog.setOperateTime(LocalDateTime.now()); // 时间记录
         operateLog.setClassName(pjp.getTarget().getClass().getName());
         operateLog.setMethodName(pjp.getSignature().getName());
         operateLog.setMethodParams(Arrays.toString(pjp.getArgs()));
-        operateLog.setReturnValue("响应结果");
+        operateLog.setReturnValue(matcher.find()?matcher.group(0):"Null");
         operateLog.setCostTime(costTime);
 
         operateLogMapper.Insert(operateLog);

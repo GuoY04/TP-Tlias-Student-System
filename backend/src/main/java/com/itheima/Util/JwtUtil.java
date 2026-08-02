@@ -4,7 +4,6 @@ package com.itheima.Util;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Map;
@@ -12,7 +11,7 @@ import java.util.Map;
 public class JwtUtil {
 
     private static final String SIGN_KEY = "GuoYYYYY20040607=3UJiuhmjhg0I78u";
-    private static final Long EXPIRE = 1000*60*60L;
+    private static final Long EXPIRE = 1000*60*60L*24L;
 
 /**
  * 生成JWT（JSON Web Token）的方法

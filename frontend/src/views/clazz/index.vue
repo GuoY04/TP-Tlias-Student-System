@@ -215,7 +215,7 @@ const del = (id) => {
   </el-form>
 
   <!-- 操作按钮 -->
-  <el-button type="primary" @click="add">+ 新增班级</el-button>
+  <el-button type="primary" @click="add" style="float: right;">+ 新增班级</el-button>
 
   <br><br>
 

@@ -80,17 +80,11 @@ const logout = () => {
                 </el-menu-item>
               </el-sub-menu>
               
-              <!-- 数据统计管理 -->
+              <!-- 系统日志统计 -->
               <el-sub-menu index="/report">
                 <template #title>
-                  <el-icon><Histogram /></el-icon>数据统计管理
+                  <el-icon><Histogram /></el-icon>系统日志统计
                 </template>
-                <el-menu-item index="/report/emp">
-                  <el-icon><InfoFilled /></el-icon>员工信息统计
-                </el-menu-item>
-                <el-menu-item index="/report/stu">
-                  <el-icon><Share /></el-icon>学员信息统计
-                </el-menu-item>
                 <el-menu-item index="/log">
                   <el-icon><Document /></el-icon>日志信息统计
                 </el-menu-item>
@@ -109,14 +103,14 @@ const logout = () => {
 
 <style scoped>
 .header {
-  background-image: linear-gradient(to right, #00547d, #007fa4, #00aaa0, #00d072, #a8eb12);
+  background-image: linear-gradient(to right, #2c3e50, #3d566e, #5b7f95, #8aa8b9);
 }
 
 .title {
-  color: white;
+  color: rgb(255, 255, 255);
   font-size: 40px;
-  font-family: 楷体;
-  line-height: 60px;
+  font-family: '正楷';
+  line-height: 90px;
   font-weight: bolder;
 }
 

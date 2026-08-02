@@ -5,8 +5,6 @@ import ClazzView from '@/views/clazz/index.vue'
 import StuView from '@/views/stu/index.vue'
 import DeptView from '@/views/dept/index.vue';
 import EmpView from '@/views/emp/index.vue';
-import EmpReportView from '@/views/report/emp/index.vue';
-import StuReportView from '@/views/report/stu/index.vue';
 import LayoutView from '@/views/layout/index.vue'
 import LogView from '@/views/log/index.vue';
 import LoginView from '@/views/login/index.vue';
@@ -25,8 +23,6 @@ const router = createRouter({
         {path: 'stu', name: 'stu', component: StuView},
         {path: 'dept', name: 'dept', component: DeptView},
         {path: 'emp', name: 'emp', component: EmpView},
-        {path: 'report/emp', name: 'report/emp', component: EmpReportView},
-        {path: 'report/stu', name: 'report/stu', component: StuReportView},
         {path: 'log', name: 'log', component: LogView},
       ]
     },

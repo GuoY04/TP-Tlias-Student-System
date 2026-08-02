@@ -61,5 +61,4 @@ public class ClazzController {
         return Result.success(clazzList);
     }
 
-
 }

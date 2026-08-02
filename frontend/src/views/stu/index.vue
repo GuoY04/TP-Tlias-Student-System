@@ -267,8 +267,8 @@ const submitViolation = async () => {
   </el-form>
 
   <!-- 操作按钮 -->
-  <el-button type="primary" @click="add">+ 新增学员</el-button>
-  <el-button type="danger" @click="del()">- 批量删除</el-button>
+  <el-button type="primary" @click="add" style="float: right;margin-left: 10px;">+ 新增学员</el-button>
+  <el-button type="danger" @click="del" style="float: right;">- 批量删除</el-button>
 
   <br><br>
 

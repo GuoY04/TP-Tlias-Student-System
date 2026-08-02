@@ -10,6 +10,7 @@ const total = ref(0)
 const search = async () => {
   const result = await queryPageApi(currentPage.value, pageSize.value)
   if (result.code) {
+    console.log(result)
     logList.value = result.data.rows
     total.value = result.data.total
   }
@@ -22,18 +23,18 @@ const handleCurrentChange = () => { search() }
 </script>
 
 <template>
-  <h1>日志信息统计</h1>
+  <h1>日志信息统计</h1><br>
 
   <el-table :data="logList" border style="width: 100%">
-    <el-table-column type="index" label="序号" width="70" align="center" />
+    <el-table-column type="index" label="序号" width="70" align="center" sortable />
     <el-table-column prop="operateEmpName" label="操作人" width="100" align="center" />
-    <el-table-column prop="operateTime" label="操作时间" width="190" align="center" />
+    <el-table-column prop="operateTime" label="操作时间" width="190" align="center" sortable  />
     <el-table-column prop="className" label="类名" min-width="260" />
     <el-table-column prop="methodName" label="方法名" width="160" align="center" />
     <el-table-column prop="methodParams" label="请求参数" min-width="240">
       <template #default="scope">
         <el-tooltip :content="scope.row.methodParams" placement="top">
-          <span class="ellipsis-text">{{ scope.row.methodParams }}</span>
+          <span class="ellipsis-text">{{ scope.row.methodParams != "[]" ? scope.row.methodParams : '无' }}</span>
         </el-tooltip>
       </template>
     </el-table-column>
@@ -44,7 +45,7 @@ const handleCurrentChange = () => { search() }
         </el-tooltip>
       </template>
     </el-table-column>
-    <el-table-column prop="costTime" label="耗时(ms)" width="90" align="center" />
+    <el-table-column prop="costTime" label="耗时(ms)" width="90" align="center" sortable />
   </el-table>
 
   <br>
