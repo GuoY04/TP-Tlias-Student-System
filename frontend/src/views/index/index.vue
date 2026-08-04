@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
 import {
   empApi, deptListApi, clazzListApi, studentPageApi,
-  empGenderApi, empJobApi, studentDegreeApi, studentCountApi,
+  empGenderApi, empJobApi, studentDegreeApi, studentClazzApi,
   logPageApi
 } from '@/api/index'
 
@@ -57,16 +57,16 @@ const initCharts = async () => {
     empGenderApi(),
     empJobApi(),
     studentDegreeApi(),
-    studentCountApi()
+    studentClazzApi()
   ])
 
-  console.log('员工性别统计：', jobRes.value )
+  console.log('员工性别统计：', genderRes.data )
 
   await nextTick()
 
   // 当前页面员工性别分布图标无法准确输出，待修复。
   // 员工性别分布情况
-  if(genderRef.code && genderRef.data){
+  if(genderRes.code && genderRef.value){
     genderChart = echarts.init(genderRef.value)
     genderChart.setOption({
       tooltip: { trigger: 'item', formatter: '{b}: {c}人 ({d}%)' },
@@ -144,6 +144,11 @@ const loadLogs = async () => {
   if(res.code) recentlogs.value = res.data.rows
 }
 
+const formatLogTime = (time) => {
+  if(!time) return ''
+  return time.replace('T', '').slice(0, 16)
+}
+
 // —— 生命周期函数 ——
 let timer
 
@@ -199,6 +204,9 @@ onBeforeUnmount(() => {
       </el-col>
     </el-row>
 
+    <!-- 分割线 -->
+    <div class="divider"></div>
+
     <!-- 图标区域 2x2 -->
      <el-row :gutter="20" class="chart-row">
       <el-col :span="12">
@@ -228,16 +236,17 @@ onBeforeUnmount(() => {
       </el-col>
      </el-row>
 
+     <!-- 分割线 -->
+    <div class="divider"></div>
+
      <!-- 最近操作记录 -->
       <el-card shadow="hover" class="log-card">
         <template #header> 最近操作记录： </template>
-        <el-timeline-item
-         v-for="log in recentlogs" 
-         :key="log.id" :timestamp="log.operateTime" 
-         placement="top"
-         >
-         {{ log.operateEmpName }} {{ log.methodName }} - {{ log.className }}
-        </el-timeline-item>
+          <div v-for="log in recentlogs" :key="log.id" class="log-row">
+            <span class="log-operator">{{ log.operateEmpName }}</span>
+            <span class="log-desc">{{ log.methodName }}</span>
+            <span class="log-time">{{ formatLogTime(log.operateTime) }}</span>
+          </div>
       </el-card>
   </div>
   </div>
@@ -268,7 +277,42 @@ onBeforeUnmount(() => {
   margin-left: 50px;
 }
 
+.divider {
+  height: 0.5px;
+  margin: 30px 0;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 10%,
+    rgba(121, 121, 121, 0.3) 50%,
+    rgba(255, 255, 255, 0) 90%
+  );
+}
 
+.log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.log-operator {
+  font-weight: bold;
+  min-width: 80px;
+}
+
+.log-desc {
+  flex: 1;
+  color: #606266;
+  margin: 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-time {
+  color: #909399;
+  font-size: 13px;
+}
 
 @keyframes fadeOutUp {
   0% {

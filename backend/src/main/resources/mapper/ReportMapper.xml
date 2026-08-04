@@ -39,7 +39,7 @@
         group by degree # group by 字段名
     </select>
 
-    <select id="queryStudentCount" resultType="java.util.Map">
+    <select id="queryStudentClazz" resultType="java.util.Map">
         select c.name      as clz,
                count(s.id) as dat
         from clazz c

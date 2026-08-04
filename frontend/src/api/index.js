@@ -14,7 +14,7 @@ export const empJobApi = () => request.get('/report/empJobData')
 // 学员学历统计
 export const studentDegreeApi = () => request.get('/report/studentDegreeData')
 // 班级人数统计
-export const studentCountApi = () => request.get('/report/studentCountData')
+export const studentClazzApi = () => request.get('/report/studentClazzData')
 
 // 最近日志接口
 export const logPageApi = () => request.get('/log/page?page=1&pageSize=5')

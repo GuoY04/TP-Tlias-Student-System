@@ -1708,7 +1708,7 @@
 
 1. #### 基本信息
 
-请求路径：`/report/studentCountData`
+请求路径：`/report/studentClazzData`
 
 请求方式：`GET`
 

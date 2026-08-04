@@ -3,7 +3,7 @@ package com.itheima.service.Impl;
 import com.itheima.mapper.ReportMapper;
 import com.itheima.pojo.param.ReportEmpGenderData;
 import com.itheima.pojo.param.ReportEmpJobData;
-import com.itheima.pojo.param.ReportStudentCountData;
+import com.itheima.pojo.param.ReportStudentClazzData;
 import com.itheima.pojo.param.ReportStudentDegreeData;
 import com.itheima.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,10 +66,10 @@ public class ReportServiceImpl implements ReportService {
      * @return 返回学生总数数据对象
      */
     @Override
-    public ReportStudentCountData queryStudentCount() {
+    public ReportStudentClazzData queryStudentClazz() {
 
         // 1.调用mapper查询数据库返回数据
-        List<Map<Object,Object>> list = reportMapper.queryStudentCount();
+        List<Map<Object,Object>> list = reportMapper.queryStudentClazz();
 
         // 2.匹配班级列
         List<Object> cls = list.stream().map(dataMap -> dataMap.get("clz")).toList();
@@ -78,6 +78,6 @@ public class ReportServiceImpl implements ReportService {
         List<Object> dats = list.stream().map(dataM -> dataM.get("dat")).toList();
 
 
-        return new ReportStudentCountData(cls,dats);
+        return new ReportStudentClazzData(cls,dats);
     }
 }

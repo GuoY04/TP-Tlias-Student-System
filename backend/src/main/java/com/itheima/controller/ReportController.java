@@ -3,7 +3,7 @@ package com.itheima.controller;
 import com.itheima.pojo.Result;
 import com.itheima.pojo.param.ReportEmpGenderData;
 import com.itheima.pojo.param.ReportEmpJobData;
-import com.itheima.pojo.param.ReportStudentCountData;
+import com.itheima.pojo.param.ReportStudentClazzData;
 import com.itheima.pojo.param.ReportStudentDegreeData;
 import com.itheima.service.ReportService;
 import lombok.extern.slf4j.Slf4j;
@@ -63,11 +63,11 @@ public class ReportController {
      * 获取学员班级统计数据
      * @return 返回包含学员班级统计数据的Result对象
      */
-    @GetMapping("/studentCountData")
-    public Result studentCount(){
+    @GetMapping("/studentClazzData")
+    public Result studentClazz(){
         log.info("学员班级统计");
-        ReportStudentCountData studentCountData = reportService.queryStudentCount();
-        return Result.success(studentCountData);
+        ReportStudentClazzData studentClazzData = reportService.queryStudentClazz();
+        return Result.success(studentClazzData);
     }
 
 }

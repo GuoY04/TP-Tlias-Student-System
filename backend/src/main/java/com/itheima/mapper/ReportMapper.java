@@ -40,5 +40,5 @@ public interface ReportMapper {
      * @return 返回学生总数数据的对象
      */
     @MapKey("")
-    List<Map<Object,Object>> queryStudentCount();
+    List<Map<Object,Object>> queryStudentClazz();
 }

@@ -2,7 +2,7 @@ package com.itheima.service;
 
 import com.itheima.pojo.param.ReportEmpGenderData;
 import com.itheima.pojo.param.ReportEmpJobData;
-import com.itheima.pojo.param.ReportStudentCountData;
+import com.itheima.pojo.param.ReportStudentClazzData;
 import com.itheima.pojo.param.ReportStudentDegreeData;
 
 import java.util.List;
@@ -34,5 +34,5 @@ public interface ReportService {
      * 查询学生总数统计数据
      * @return 包含学生总数统计的数据信息
      */
-    ReportStudentCountData queryStudentCount();
+    ReportStudentClazzData queryStudentClazz();
 }

@@ -13,7 +13,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ReportStudentCountData {
+public class ReportStudentClazzData {
 
     // 班级列表，存储班级相关的对象信息
     List<Object> clazzList;
