@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { queryPageApi } from '@/api/log'
+import { formatLogTime, getResultInfo, getCostTimeInfo, MODULE_MAP, ACTION_MAP } from '@/utils/logDesc'
 
 const logList = ref([])
 const currentPage = ref(1)
@@ -28,9 +29,21 @@ const handleCurrentChange = () => { search() }
   <el-table :data="logList" border style="width: 100%">
     <el-table-column type="index" label="序号" width="70" align="center" sortable />
     <el-table-column prop="operateEmpName" label="操作人" width="100" align="center" />
-    <el-table-column prop="operateTime" label="操作时间" width="190" align="center" sortable  />
-    <el-table-column prop="className" label="类名" min-width="260" />
-    <el-table-column prop="methodName" label="方法名" width="160" align="center" />
+    <el-table-column label="操作时间" width="180" align="center" sortable>
+      <template #default="scope">
+        {{ formatLogTime(scope.row.operateTime) }}
+      </template>
+    </el-table-column>
+    <el-table-column label="类名" width="120" align="center">
+      <template #default="scope">
+        {{ MODULE_MAP[(scope.row.className || '').split('.').pop()] || scope.row.className }}
+      </template>
+    </el-table-column>
+    <el-table-column label="方法名" width="120" align="center">
+      <template #default="scope">
+        {{ ACTION_MAP[scope.row.methodName] || scope.row.methodName }}
+      </template>
+    </el-table-column>
     <el-table-column prop="methodParams" label="请求参数" min-width="240">
       <template #default="scope">
         <el-tooltip :content="scope.row.methodParams" placement="top">
@@ -38,14 +51,20 @@ const handleCurrentChange = () => { search() }
         </el-tooltip>
       </template>
     </el-table-column>
-    <el-table-column prop="returnValue" label="返回值" min-width="200">
+    <el-table-column label="结果" width="100" align="center">
       <template #default="scope">
-        <el-tooltip :content="scope.row.returnValue" placement="top">
-          <span class="ellipsis-text">{{ scope.row.returnValue }}</span>
-        </el-tooltip>
+        <span :style="{ color: getResultInfo(scope.row.returnValue).color, fontWeight: 'bold' }">
+          {{ getResultInfo(scope.row.returnValue).text }}
+        </span>
       </template>
     </el-table-column>
-    <el-table-column prop="costTime" label="耗时(ms)" width="90" align="center" sortable />
+    <el-table-column label="耗时" width="130" align="center" sortable>
+      <template #default="scope">
+        <span :style="{ color: getCostTimeInfo(scope.row.costTime).color, fontWeight: 'bold' }">
+          {{ scope.row.costTime }}ms {{ getCostTimeInfo(scope.row.costTime).level }}
+        </span>
+      </template>
+    </el-table-column>
   </el-table>
 
   <br>

@@ -17,5 +17,5 @@ export const studentDegreeApi = () => request.get('/report/studentDegreeData')
 export const studentClazzApi = () => request.get('/report/studentClazzData')
 
 // 最近日志接口
-export const logPageApi = () => request.get('/log/page?page=1&pageSize=5')
+export const logPageApi = () => request.get('/log/page?page=1&pageSize=10')
 

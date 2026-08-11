@@ -7,6 +7,7 @@ import {
   empGenderApi, empJobApi, studentDegreeApi, studentClazzApi,
   logPageApi
 } from '@/api/index'
+import { buildLogDesc } from '@/utils/logDesc'
 
 const router = useRouter()
 const loginName = ref('')
@@ -16,8 +17,7 @@ const currentDate = ref('')
 const weekdays = ['日', '一', '二', '三', '四', '五', '六']
 const updateTime = () => {
   const now = new Date()
-  currentDate.value = `${now.getFullYear()}-${String(now.getMonth()+ 1).padStart(2, '0')}
-  -${String(now.getDate()).padStart(2, '0')}  周${weekdays[now.getDay()]}`
+  currentDate.value = `${now.getFullYear()}-${String(now.getMonth()+ 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}  周${weekdays[now.getDay()]}`
 }
 
 // —— 统计卡片 ——
@@ -146,7 +146,7 @@ const loadLogs = async () => {
 
 const formatLogTime = (time) => {
   if(!time) return ''
-  return time.replace('T', '').slice(0, 16)
+  return time.replace('T', ' ').slice(0, 16)
 }
 
 // —— 生命周期函数 ——
@@ -244,7 +244,7 @@ onBeforeUnmount(() => {
         <template #header> 最近操作记录： </template>
           <div v-for="log in recentlogs" :key="log.id" class="log-row">
             <span class="log-operator">{{ log.operateEmpName }}</span>
-            <span class="log-desc">{{ log.methodName }}</span>
+            <span class="log-desc">{{ buildLogDesc(log) }}</span>
             <span class="log-time">{{ formatLogTime(log.operateTime) }}</span>
           </div>
       </el-card>
@@ -298,6 +298,7 @@ onBeforeUnmount(() => {
 .log-operator {
   font-weight: bold;
   min-width: 80px;
+  margin: 0 50px;
 }
 
 .log-desc {
@@ -312,6 +313,7 @@ onBeforeUnmount(() => {
 .log-time {
   color: #909399;
   font-size: 13px;
+  margin: 0 50px;
 }
 
 @keyframes fadeOutUp {
