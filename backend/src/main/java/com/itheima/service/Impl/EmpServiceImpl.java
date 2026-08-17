@@ -10,6 +10,7 @@ import com.itheima.pojo.param.EmpQueryParam;
 import com.itheima.pojo.PageResult;
 import com.itheima.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -21,11 +22,15 @@ import java.util.List;
 @Service
 public class EmpServiceImpl implements EmpService {
 
+    public static final String DEFAULT_PASSWORD = "123456";
+
     @Autowired
     private EmpMapper empMapper;
 
     @Autowired
     private EmpExprMapper empExprMapper;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     // ----------------------------------------   原始分页方法   ---------------------------------------
 //    @Override
@@ -66,6 +71,7 @@ public class EmpServiceImpl implements EmpService {
     @Override
     public void addEmp(Emp emp) {
         // 1.保存员工信息
+        emp.setPassword(passwordEncoder.encode(DEFAULT_PASSWORD));
         emp.setCreateTime(LocalDateTime.now());
         emp.setUpdateTime(LocalDateTime.now());
         empMapper.addEmp(emp);

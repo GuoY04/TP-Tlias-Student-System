@@ -2,10 +2,10 @@ spring:
   application:
      name: tlias-web-management
   datasource:
-     url: jdbc:mysql://localhost:3306/tlias
+     url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/tlias
      driver-class-name: com.mysql.cj.jdbc.Driver
-     username: root
-     password: 240420
+     username: ${DB_USERNAME:root}
+     password: ${DB_PASSWORD:240420}
   servlet:
     multipart:
       max-file-size: 10MB

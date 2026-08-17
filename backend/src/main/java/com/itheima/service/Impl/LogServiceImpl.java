@@ -2,12 +2,14 @@ package com.itheima.service.Impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.itheima.config.PasswordConfig;
 import com.itheima.mapper.OperateLogMapper;
 import com.itheima.pojo.OperateLog;
 import com.itheima.pojo.PageResult;
 import com.itheima.pojo.param.EmpQueryParam;
 import com.itheima.service.LogService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

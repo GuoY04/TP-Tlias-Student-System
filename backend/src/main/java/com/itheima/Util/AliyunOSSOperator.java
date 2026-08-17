@@ -22,8 +22,7 @@ public class AliyunOSSOperator {
     private String region ;
 
     public String upload(byte[] content, String originalFilename) throws Exception {
-        System.out.println("=== 环境变量 OSS_ACCESS_KEY_ID == " + System.getenv("OSS_ACCESS_KEY_ID"));
-        System.out.println("=== 环境变量 OSS_ACCESS_KEY_SECRET == " + System.getenv("OSS_ACCESS_KEY_SECRET"));
+
         // 从环境变量中获取访问凭证。运行本代码示例之前，请确保已设置环境变量OSS_ACCESS_KEY_ID和OSS_ACCESS_KEY_SECRET。
         EnvironmentVariableCredentialsProvider credentialsProvider =
                 CredentialsProviderFactory.newEnvironmentVariableCredentialsProvider();

@@ -27,9 +27,9 @@ public interface EmpMapper {
     List<Emp> list(EmpQueryParam empQueryParam);
 
     @Options(useGeneratedKeys = true,keyProperty = "id")// MyBatis：主键返回---获取到生成的主键
-    @Insert("insert into emp(username,name,gender,phone,job,salary," +
+    @Insert("insert into emp(username,password,name,gender,phone,job,salary," +
             "image,dept_id,entry_date,create_time,update_time) " +
-            "values (#{username},#{name},#{gender},#{phone},#{job}," +
+            "values (#{username},#{password},#{name},#{gender},#{phone},#{job}," +
             "#{salary},#{image},#{deptId},#{entryDate},#{createTime},#{updateTime})")
     void addEmp(Emp emp);
 
@@ -41,7 +41,7 @@ public interface EmpMapper {
     // 复杂SQL实现
     Emp queryEmpById(Integer id);
 
-    @Select("select id, username, password, name, gender, phone, job, " +
+    @Select("select id, username, name, gender, phone, job, " +
             "salary, image, entry_date, dept_id, create_time, update_time from emp")
     List<Emp> queryAll();
 
